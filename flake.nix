@@ -91,6 +91,7 @@
           }
         ];
       };
+
       nixosConfigurations.g9-nixos = nixpkgs.lib.nixosSystem {
         inherit system;
         specialArgs = { inherit inputs; };
@@ -102,7 +103,7 @@
             home-manager.useUserPackages = true;
             home-manager.backupFileExtension = "backup";
             home-manager.extraSpecialArgs = { inherit inputs; };
-            home-manager.users.ge65gom = ./g9/home.nix;
+            home-manager.users.jonas = ./g9/home.nix;
           }
         ];
       };
