@@ -21,14 +21,14 @@
   };
 
   # wayland.windowManager.hyprland.settings.monitor = "eDP-1,1920x1080,auto,1.0";
-  # wayland.windowManager.hyprland.settings.monitor = [
-  #   {
-  #     output = "eDP-1";
-  #     mode = "1920x1080";
-  #     position = "0x0";
-  #     scale = 1;
-  #   }
-  # ];
+  wayland.windowManager.hyprland.settings.monitor = [
+    {
+      output = "eDP-1";
+      mode = "1920x1200";
+      position = "0x0";
+      scale = 1;
+    }
+  ];
 
   wayland.windowManager.hyprland.settings.device = lib.mkForce {
     name = "g-tech-wireless-dongle-mouse";
