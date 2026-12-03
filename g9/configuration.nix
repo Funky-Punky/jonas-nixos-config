@@ -45,27 +45,27 @@
   stylix.base16Scheme = {
     scheme = "Tokyo Night Muted Green";
     author = "Custom (Adapted from Tokyo Night Dark)";
-    # --- Near-pitch-black backgrounds with a whisper of forest green ---
-    base00 = "0D110F"; # Default Background (deep obsidian)
-    base01 = "111714"; # Lighter UI panels, status bars, line highlight
-    base02 = "1D2621"; # Selection Background
-    base03 = "4E5E56"; # Comments, Invisibles
-    base04 = "7E8F87"; # Dark Foreground (line numbers, secondary UI)
+    # --- Softened dark charcoal-pine backgrounds ---
+    base00 = "0D110F"; # Default Background (deep dark slate-pine)
+    base01 = "151B18"; # Lighter UI panels, file tree, status bars
+    base02 = "212A25"; # Selection Background & line highlight
+    base03 = "52615A"; # Comments, Invisibles
+    base04 = "7E8E86"; # Dark Foreground (line numbers, secondary UI)
 
-    # --- Neutral crisp foregrounds (removes the green wash from keys/attributes) ---
-    base05 = "E1E6E3"; # Default Foreground (crisp neutral off-white)
-    base06 = "EEF2F0"; # Light Foreground
-    base07 = "F7FAF8"; # Light Background
+    # --- Softer off-white foregrounds (less glare on dark background) ---
+    base05 = "C9D2CD"; # Default Foreground (soft neutral off-white)
+    base06 = "DCE3DF"; # Light Foreground
+    base07 = "EBF0ED"; # Light Background
 
-    # --- Saturated, high-contrast syntax colors ---
-    base08 = "E06C75"; # Variables, Tags, Diff Deleted (coral red)
-    base09 = "E59B5C"; # Integers, Booleans, Constants (warm amber/orange)
-    base0A = "E0C46C"; # Classes, Search Text Background (warm gold)
-    base0B = "5EC27E"; # Strings, Diff Inserted (rich forest emerald)
-    base0C = "52C4BA"; # Support, Regex, Escape Chars (crisp teal/cyan)
-    base0D = "66A3E0"; # Functions, Methods, Headings (clear sky blue)
-    base0E = "BA88E0"; # Keywords, Storage, Selector (vibrant lavender/violet)
-    base0F = "CF7B67"; # Deprecated, Embedded Tags (rust/terracotta)
+    # --- Gently muted syntax colors (keeps hue separation without harshness) ---
+    base08 = "D4777F"; # Variables, Tags, Diff Deleted (soft coral red)
+    base09 = "D99B68"; # Integers, Booleans, Constants (soft amber)
+    base0A = "D4BC77"; # Classes, Search Text Background (muted gold)
+    base0B = "6BB583"; # Strings, Diff Inserted (muted forest emerald)
+    base0C = "62B5AE"; # Support, Regex, Escape Chars (soft teal/cyan)
+    base0D = "739FD1"; # Functions, Methods, Headings (soft sky/steel blue)
+    base0E = "B08CD1"; # Keywords, Storage, Selector (soft lavender)
+    base0F = "C48070"; # Deprecated, Embedded Tags (soft terracotta)
   };
 
   # boot.kernelParams = [ 
