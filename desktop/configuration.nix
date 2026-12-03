@@ -67,6 +67,11 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
+
+  stylix.image = ../shared-home/hyprland/walls/moon-palm-purple.jpg;
+  stylix.base16Scheme = "${pkgs.base16-schemes}/share/themes/tokyo-night-dark.yaml";
+
+
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;

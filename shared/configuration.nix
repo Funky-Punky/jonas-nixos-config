@@ -5,7 +5,7 @@
 }:
 {
   imports = [
-    ../shared/stylix.nix
+    ./stylix.nix
   ];
 
   nix.settings.experimental-features = [

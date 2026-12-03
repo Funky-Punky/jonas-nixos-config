@@ -37,17 +37,17 @@
   };
 
 
-  services.hyprpaper = {
-    enable = true;
-    settings = {
-      # splash = false;
-      wallpaper = [
-        {
-          # fit_mode = "tile";
-          monitor = "";
-          path = "/home/jonas/jonas-nixos-config/shared-home/hyprland/walls/moon-palm-purple.jpg";
-        }
-      ];
-    };
-  };
+  # services.hyprpaper = {
+  #   enable = true;
+  #   settings = {
+  #     # splash = false;
+  #     wallpaper = [
+  #       {
+  #         # fit_mode = "tile";
+  #         monitor = "";
+  #         path = "/home/jonas/jonas-nixos-config/shared-home/hyprland/walls/moon-palm-purple.jpg";
+  #       }
+  #     ];
+  #   };
+  # };
 }

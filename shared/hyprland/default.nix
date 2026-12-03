@@ -33,7 +33,7 @@
     mendeley
     hyprshot
     thunderbird
-    xournalpp
+    # xournalpp
     cava
     libreoffice-qt6-fresh
     kdePackages.filelight
