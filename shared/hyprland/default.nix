@@ -54,6 +54,7 @@
     hyprpolkitagent
     graphviz
     gv
+    jellyfin-desktop
   ];
 
   programs.firefox.enable = true;
