@@ -58,6 +58,8 @@
 
   networking.hostName = "server-nixos"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
+
+  stylix.base16Scheme = "${pkgs.base16-schemes}/share/themes/tokyo-night-dark.yaml";
   
   virtualisation.docker.daemon.settings.ipv6 = true;
   virtualisation.docker.daemon.settings.ip6tables = true;
