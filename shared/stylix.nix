@@ -23,33 +23,33 @@
     fonts = {
       # monospace = {
       #   package = pkgs.nerd-fonts.jetbrains-mono;
-      #   name = "JetBrainsMono Nerd Font";
+      #   name = "JetBrainsMono Nerd Font Mono";
       # };
 
       # sansSerif = {
       #   package = pkgs.nerd-fonts.jetbrains-mono;
-      #   name = "JetBrainsMono Nerd Font";
+      #   name = "JetBrainsMono Nerd Font Mono";
       # };
 
       # serif = {
       #   package = pkgs.nerd-fonts.jetbrains-mono;
-      #   name = "JetBrainsMono Nerd Font";
+      #   name = "JetBrainsMono Nerd Font Mono";
       # };
 
-      # monospace = {
-      #   package = pkgs.nerd-fonts.hack;
-      #   name = "Hack Nerd Font";
-      # };
+      monospace = {
+        package = pkgs.nerd-fonts.hack;
+        name = "Hack Nerd Font";
+      };
 
-      # sansSerif = {
-      #   package = pkgs.nerd-fonts.hack;
-      #   name = "Hack Nerd Font";
-      # };
+      sansSerif = {
+        package = pkgs.nerd-fonts.hack;
+        name = "Hack Nerd Font";
+      };
 
-      # serif = {
-      #   package = pkgs.nerd-fonts.hack;
-      #   name = "Hack Nerd Font";
-      # };
+      serif = {
+        package = pkgs.nerd-fonts.hack;
+        name = "Hack Nerd Font";
+      };
 
       # monospace = {
       #   package = pkgs.nerd-fonts.hack;
