@@ -1,11 +1,11 @@
-{ 
+{
   config,
   lib,
   pkgs,
   inputs,
   ...
 }:
-{ 
+{
 
   imports = [
     # inputs.nixpkgs-unstable.waybar
@@ -17,7 +17,7 @@
     package = inputs.waybar.packages.${pkgs.system}.default;
     systemd = {
       enable = true; # disable it,autostart it in hyprland conf
-      targets = [  "graphical-session.target" ];
+      targets = [ "graphical-session.target" ];
     };
     style = builtins.readFile ./style.css;
 
@@ -55,17 +55,15 @@
           format = "";
           separate-outputs = true;
         };
-      /* "custom/wall" = {
-          "on-click" = ${sharedScripts.wallpaper_random}/bin/wallpaper_random";
-          "on-click-middle" = "${sharedScripts.default_wall}/bin/default_wall";
-          "on-click-right" = killall dynamic_wallpaper || ${sharedScripts.dynamic_wallpaper}/bin/dynamic_wallpaper &";
-          "format" = " 󰠖 ";
-          "tooltip" = false;
-        }; */
-        "custom/cava-internal" = {
-          "exec" = ""; /*"sleep 1s && ${sharedScripts.cava-internal}/bin/cava-internal"; */
-          "tooltip" = false;
-        };
+        /*
+          "custom/wall" = {
+            "on-click" = ${sharedScripts.wallpaper_random}/bin/wallpaper_random";
+            "on-click-middle" = "${sharedScripts.default_wall}/bin/default_wall";
+            "on-click-right" = killall dynamic_wallpaper || ${sharedScripts.dynamic_wallpaper}/bin/dynamic_wallpaper &";
+            "format" = " 󰠖 ";
+            "tooltip" = false;
+          };
+        */
         "hyprland/workspaces" = {
           "format" = "{name}";
           "on-click" = "activate";
@@ -77,14 +75,23 @@
           "on-scroll-up" = "brightnessctl s 5%-";
           "on-scroll-down" = "brightnessctl s 5%+";
           "format" = "{icon} {percent}%";
-          "format-icons" = [ "󰃝" "󰃞" "󰃟" "󰃠" ];
+          "format-icons" = [
+            "󰃝"
+            "󰃞"
+            "󰃟"
+            "󰃠"
+          ];
         };
         "wireplumber" = {
           "scroll-step" = 5;
           "format" = "{icon} {volume}%";
           "format-muted" = "󰖁 Muted";
           "format-icons" = {
-            "default" = [ "" "" "" ];
+            "default" = [
+              ""
+              ""
+              ""
+            ];
           };
           "on-click" = "pavucontrol";
           "tooltip" = true;
@@ -96,7 +103,18 @@
             "critical" = 10;
           };
           "format" = "{icon} {capacity}%";
-          "format-icons" = [ "󰁺" "󰁻" "󰁼" "󰁽" "󰁾" "󰁿" "󰂀" "󰂁" "󰂂" "󰁹" ];
+          "format-icons" = [
+            "󰁺"
+            "󰁻"
+            "󰁼"
+            "󰁽"
+            "󰁾"
+            "󰁿"
+            "󰂀"
+            "󰂁"
+            "󰂂"
+            "󰁹"
+          ];
           "format-full" = "{icon} {capacity}%";
           "format-charging" = "󰂄 {capacity}%";
           "tooltip" = false;
@@ -111,7 +129,7 @@
         };
         "memory" = {
           "interval" = 1;
-          "format" = "󰍛 {percentage}%";
+          "format" = " {percentage}%";
           "states" = {
             "warning" = 85;
           };
@@ -120,20 +138,6 @@
           "interval" = 1;
           "format" = " {usage}%";
         };
-        /* "mpd" = {
-          "max-length" = 25;
-          "format" = "<span foreground='#bb9af7'></span> {title}";
-          "format-paused" = " {title}";
-          "format-stopped" = "<span foreground='#bb9af7'></span>";
-          "format-disconnected" = "";
-          "on-click" = "mpc --quiet toggle";
-          "on-click-right" = "mpc update; mpc ls | mpc add";
-          "on-click-middle" = "kitty --class='ncmpcpp' ncmpcpp";
-          "on-scroll-up" = "mpc --quiet prev";
-          "on-scroll-down" = "mpc --quiet next";
-          "smooth-scrolling-threshold" = 5;
-          "tooltip-format" = "{title} - {artist} ({elapsedTime:%M:%S}/{totalTime:%H:%M:%S})";
-        }; */
         "network" = {
           "format-disconnected" = "󰯡  Disconnected";
           "format-ethernet" = "󰀂 ";
@@ -147,44 +151,51 @@
           "icon-size" = 15;
           "spacing" = 5;
         };
-        "mpris"= {
+        "mpris" = {
           "player" = "spotify";
-          "format"= "{status_icon}  {artist}   {title}";
-          "format-paused"= "{status_icon} {artist}  {title}";
-          "player-icons"= {
-            "default"= "▶";
-            "mpv"= "🎵";
+          "format" = "{status_icon}  {artist}  {title}";
+          "format-paused" = "{status_icon}  {artist}  {title}";
+          "player-icons" = {
+            "default" = "▶";
+            "mpv" = "🎵";
           };
-          "status-icons"= {
+          "status-icons" = {
             "playing" = "";
             "paused" = "";
             "stopped" = "";
           };
         };
         "custom/hyprshot" = {
-          "format"= " 📸";
-          "on-click"= "hyprshot -m region --clipboard-only";
+          "format" = "📸";
+          "on-click" = "hyprshot -m region --clipboard-only";
         };
-        "cava"= {
-          "framerate"= 60;
-          "autosens"= 1;
-          "bars"= 5;
-          "bar_width" = 20;
-          "bar_spacing" = 50;
-          "lower_cutoff_freq"= 50;
-          "higher_cutoff_freq"= 10000;
-          "method"= "pipewire";
-          "source"= "auto";
-          "stereo"= false;
-          "reverse"= false;
-          "bar_delimiter"= 0;
-          "monstercat"= false;
-          "waves"= false;
-          "noise_reduction"= 0.5;
-          "input_delay"= 2;
-          "format-icons" = ["▁" "▂" "▃" "▄" "▅" "▆" "▇" "█" ];
-          "actions"= {
-            "on-click-right"= "mode";
+        "cava" = {
+          "framerate" = 60;
+          "autosens" = 1;
+          "bars" = 5;
+          "lower_cutoff_freq" = 50;
+          "higher_cutoff_freq" = 10000;
+          "method" = "pipewire";
+          "source" = "Chromium";
+          "stereo" = false;
+          "reverse" = false;
+          "bar_delimiter" = 0;
+          "monstercat" = false;
+          "waves" = false;
+          "noise_reduction" = 0.77;
+          "input_delay" = 2;
+          "format-icons" = [
+            "▁"
+            "▂"
+            "▃"
+            "▄"
+            "▅"
+            "▆"
+            "▇"
+            "█"
+          ];
+          "actions" = {
+            "on-click-right" = "mode";
           };
         };
       }
