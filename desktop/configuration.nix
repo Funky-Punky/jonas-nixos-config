@@ -9,7 +9,7 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ./desktop-audio.nix
+    ./desktop-audio2.nix
     ../shared/configuration.nix
     ../shared/hyprland/default.nix
     ../shared/hyprland/davinci.nix
