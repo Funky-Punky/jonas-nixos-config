@@ -176,7 +176,7 @@
           "lower_cutoff_freq" = 50;
           "higher_cutoff_freq" = 10000;
           "method" = "pipewire";
-          "source" = "Chromium";
+          "source" = "spotify";
           "stereo" = false;
           "reverse" = false;
           "bar_delimiter" = 0;
