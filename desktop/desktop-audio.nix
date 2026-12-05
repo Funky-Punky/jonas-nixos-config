@@ -1,13 +1,13 @@
-{ config, pkgs, ...}:
+{ config, pkgs, ... }:
 {
   services.pipewire = {
-        extraConfig.pipewire."loopback" = {
+    extraConfig.pipewire."loopback" = {
       "context.modules" = [
-      	{ 
-	  name = "libpipewire-module-loopback";
-  	  args = {
-      	    "node.name" = "loopback";
-      	    "node.description" = "loopback";
+        {
+          name = "libpipewire-module-loopback";
+          args = {
+            "node.name" = "loopback";
+            "node.description" = "loopback";
             "capture.props" = {
               "target.object" = "output.jonas-low-pass-filter";
             };
@@ -33,24 +33,30 @@
             "filter.graph" = {
               nodes = [
                 {
-            type = "builtin";
-            name = "lowpass-l";
-            label = "bq_lowpass";
-            control = {
-              "Freq" = 50;
-            };
-          }
-          {
-            type = "builtin";
-            name = "lowpass-r";
-            label = "bq_lowpass";
-            control = {
-              "Freq" = 50;
-            };
-          }
+                  type = "builtin";
+                  name = "lowpass-l";
+                  label = "bq_lowpass";
+                  control = {
+                    "Freq" = 50;
+                  };
+                }
+                {
+                  type = "builtin";
+                  name = "lowpass-r";
+                  label = "bq_lowpass";
+                  control = {
+                    "Freq" = 50;
+                  };
+                }
               ];
-              inputs = [ "lowpass-l:In" "lowpass-r:In" ];
-              outputs = [ "lowpass-l:Out" "lowpass-r:Out" ];
+              inputs = [
+                "lowpass-l:In"
+                "lowpass-r:In"
+              ];
+              outputs = [
+                "lowpass-l:Out"
+                "lowpass-r:Out"
+              ];
             };
           };
         }
@@ -65,54 +71,75 @@
             "node.name" = "jonascombinesink";
             "node.description" = "Combined sink that pushes to three devices";
             "combine.props" = {
-              "audio.position" = [ "FL" "FR" ];
+              "audio.position" = [
+                "FL"
+                "FR"
+              ];
             };
             "stream.props" = {
               "stream.dont-remix" = true;
             };
             "stream.rules" = [
               {
-	        matches = [
+                matches = [
                   {
-		    "media.class" = "Audio/Sink";
+                    "media.class" = "Audio/Sink";
                     "node.name" = "alsa_output.usb-1532_Razer_BlackShark_V2_Pro_2.4_O001000007-00.analog-stereo";
                   }
-        ];
+                ];
                 actions = {
-		  create-stream = {
-                    "audio.position" = [ "FL" "FR" ];
-        	    "combine.audio.position" = [ "FL" "FR" ];
+                  create-stream = {
+                    "audio.position" = [
+                      "FL"
+                      "FR"
+                    ];
+                    "combine.audio.position" = [
+                      "FL"
+                      "FR"
+                    ];
                   };
-	        };
-	      }
+                };
+              }
               {
-	        matches = [
+                matches = [
                   {
-		    "media.class" = "Audio/Sink";
+                    "media.class" = "Audio/Sink";
                     "node.name" = "alsa_output.pci-0000_0d_00.4.analog-stereo";
                   }
-	        ];
+                ];
                 actions = {
-		  create-stream = {
-                    "audio.position" = [ "FL" "FR" ];
-                    "combine.audio.position" = [ "FL" "FR" ];
+                  create-stream = {
+                    "audio.position" = [
+                      "FL"
+                      "FR"
+                    ];
+                    "combine.audio.position" = [
+                      "FL"
+                      "FR"
+                    ];
                   };
-	        };
-	      }
+                };
+              }
               {
-	        matches = [
+                matches = [
                   {
-		    "media.class" = "Stream/Input/Audio";
-         	    "node.name" = "input.jonas-low-pass-filter";
+                    "media.class" = "Stream/Input/Audio";
+                    "node.name" = "input.jonas-low-pass-filter";
                   }
-		];
+                ];
                 actions = {
-		  create-stream = {
-                    "audio.position" = [ "FL" "FR" ];
-                    "combine.audio.position" = [ "FL" "FR" ];
+                  create-stream = {
+                    "audio.position" = [
+                      "FL"
+                      "FR"
+                    ];
+                    "combine.audio.position" = [
+                      "FL"
+                      "FR"
+                    ];
                   };
-	        };
-	      }
+                };
+              }
             ];
           };
         }

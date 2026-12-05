@@ -36,6 +36,7 @@
     eduvpn-client
     gurobi
     popsicle
+    nixfmt
   ];
   # # fonts:
   # fonts.packages = with pkgs; [ nerd-fonts.hack nerd-fonts.lekton ];
