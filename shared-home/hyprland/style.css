@@ -1,5 +1,5 @@
 * {
-  font-family: "ShureTechMono Nerd Font";
+  font-family: "JetBrainsMono Nerd Font Mono";
   font-size: 12pt;
   font-weight: bold;
   border-radius: 0px;
@@ -7,22 +7,6 @@
   transition-duration: 0.5s;
 }
 
-@keyframes blink_red {
-  to {
-    background-color: rgb(242, 143, 173);
-    color: rgb(26, 24, 38);
-  }
-}
-
-.warning,
-.critical,
-.urgent {
-  animation-name: blink_red;
-  animation-duration: 1s;
-  animation-timing-function: linear;
-  animation-iteration-count: 10;
-  animation-direction: alternate;
-}
 
 window#waybar {
   background-color: transparent;
@@ -41,12 +25,6 @@ window#waybar.empty>box {
   background-color: transparent;
 }
 
-#custom-launcher {
-  font-size: 20px;
-  padding-left: 8px;
-  padding-right: 18px;
-  color: #ebbcba;
-}
 
 #workspaces button {
   padding-top: 5px;
@@ -56,19 +34,6 @@ window#waybar.empty>box {
   color: #D8DEE9;
 }
 
-#workspaces button.active {
-  background-color: #ebbcba;
-  color: #191724;
-}
-
-#workspaces button.urgent {
-  color: rgb(26, 24, 38);
-}
-
-#workspaces button:hover {
-  background-color: #e0def4;
-  color: #191724;
-}
 
 tooltip {
   /* background: rgb(250, 244, 252); */
@@ -79,6 +44,13 @@ tooltip label {
   color: #E4E8EF;
 }
 
+
+
+
+/* ================== */
+/*  transparency */
+/* ================== */
+
 #cava,
 #mpris,
 #clock,
@@ -87,7 +59,8 @@ tooltip label {
 #backlight,
 #wireplumber,
 #network,
-#battery {
+#battery
+#custom-hyprshot {
   padding: 0 10px;
   background-color: transparent;
 }
@@ -110,16 +83,24 @@ tooltip label {
   background-color: rgba(25, 23, 36, 0.7);
 }
 
-#waybar.empty #workspaces button.active {
+
+/* ================== */
+/*  Waybar styling */
+/* ================== */
+
+#waybar.empty #workspaces button.active,
+#workspaces button.active {
   background-color: #ebbcba;
   color: #191724;
 }
 
-#waybar.empty #workspaces button.urgent {
+#waybar.empty #workspaces button.urgent,
+#workspaces button.urgent {
   color: rgb(26, 24, 38);
 }
 
-#waybar.empty #workspaces button:hover {
+#waybar.empty #workspaces button:hover,
+#workspaces button:hover {
   background-color: #e0def4;
   color: #191724;
 }
@@ -142,7 +123,43 @@ tooltip label {
 
 
 
+/* ================== */
+/*  Effects */
+/* ================== */
 
+@keyframes blink_red {
+  to {
+    background-color: rgb(242, 143, 173);
+    color: rgb(26, 24, 38);
+  }
+}
+
+.warning,
+.critical,
+.urgent {
+  animation-name: blink_red;
+  animation-duration: 1s;
+  animation-timing-function: linear;
+  animation-iteration-count: 10;
+  animation-direction: alternate;
+}
+
+
+
+
+
+/* ================== */
+/*  Elements by ID */
+/* ================== */
+
+#custom-launcher {
+  font-size: 20px;
+  padding-left: 10px;
+  padding-right: 10px;
+  color: #ebbcba;
+  border-top-left-radius: 5px;
+  border-bottom-left-radius: 5px;
+}
 
 #memory {
   color: #8EBBBA;
@@ -201,5 +218,5 @@ tooltip label {
 }
 
 #custom-cava-internal {
-  font-family: "Hack Nerd Font";
+  font-family: "JetBrainsMono Nerd Font Mono";
 }
