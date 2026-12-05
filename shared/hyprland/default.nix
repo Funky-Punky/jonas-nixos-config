@@ -55,6 +55,7 @@
     graphviz
     gv
     jellyfin-desktop
+    rustdesk-flutter
   ];
 
   programs.firefox.enable = true;

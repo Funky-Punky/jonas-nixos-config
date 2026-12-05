@@ -37,7 +37,6 @@
     gurobi
     popsicle
     nixfmt
-    rustdesk-flutter
   ];
   # # fonts:
   # fonts.packages = with pkgs; [ nerd-fonts.hack nerd-fonts.lekton ];
