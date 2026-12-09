@@ -167,7 +167,7 @@
         };
         "custom/hyprshot" = {
           "format" = "📸";
-          "on-click" = "hyprshot -m region --clipboard-only";
+          "on-click" = "hyprshot -m region -o ~/Screenshots";
         };
         "cava" = {
           "framerate" = 60;
