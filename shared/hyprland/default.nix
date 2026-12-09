@@ -51,7 +51,6 @@
     jetbrains.pycharm
     jetbrains.datagrip
     qimgv
-    hyprpolkitagent
     graphviz
     gv
     jellyfin-desktop
