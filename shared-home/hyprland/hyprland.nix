@@ -246,6 +246,9 @@ in
         # (bind "SUPER + mouse_down" (dsp.focusWorkspace "e+1"))
         # (bind "SUPER + mouse_up" (dsp.focusWorkspace "e-1"))
 
+        # screenshots 
+        (bind "SUPER + SHIFT + s" (dsp.exec "hyprshot -m region -o ~/Screenshots"))
+
         # Volume keys
         (bindOpts "XF86AudioRaiseVolume" (dsp.exec "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+") { locked = true; repeating = true; })
         (bindOpts "XF86AudioLowerVolume" (dsp.exec "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-") { locked = true; repeating = true; })
