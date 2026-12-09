@@ -59,7 +59,9 @@ tooltip label {
 #backlight,
 #wireplumber,
 #network,
-#battery
+#battery,
+#power-profiles-daemon,
+#idle_inhibitor,
 #custom-hyprshot {
   padding: 0 10px;
   background-color: transparent;
@@ -79,6 +81,8 @@ tooltip label {
 #waybar.empty #custom-hyprshot,
 #waybar.empty #wireplumber,
 #waybar.empty #network,
+#waybar.empty #power-profiles-daemon,
+#waybar.empty #idle_inhibitor,
 #waybar.empty #battery {
   background-color: rgba(25, 23, 36, 0.7);
 }
@@ -219,4 +223,11 @@ tooltip label {
 
 #custom-cava-internal {
   font-family: "JetBrainsMono Nerd Font Mono";
+}
+
+#power-profiles-daemon.performance {
+  color: #f38ba8;
+}
+#power-profiles-daemon.power-saver {
+  color: #a6e3a1;
 }
