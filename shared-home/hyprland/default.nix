@@ -1,6 +1,8 @@
 {
   pkgs,
   inputs,
+  osConfig,
+  lib,
   ...
 }:
 let
