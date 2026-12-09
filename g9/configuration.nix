@@ -10,7 +10,6 @@
 {
   imports = [
     ./hardware-configuration.nix
-
     ../shared/configuration.nix
     ../shared/hyprland/default.nix
     inputs.xremap-flake.nixosModules.default

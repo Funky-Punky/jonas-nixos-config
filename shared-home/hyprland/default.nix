@@ -5,9 +5,6 @@
   lib,
   ...
 }:
-let
-  isLaptop = (osConfig.networking.hostName or "") == "g9-nixos";
-in
 {
   imports = [
     ./hyprland.nix
@@ -50,8 +47,7 @@ in
         before_sleep_cmd = "loginctl lock-session";
         # Turn displays on, wait 0.8s for the webcam to initialize, then press Enter to start Gaze
         after_sleep_cmd =
-          "hyprctl dispatch 'hl.dsp.dpms({ action = \"enable\" })'"
-          + lib.optionalString isLaptop "; pidof hyprlock && sleep 0.1 && ydotool key 28:1 28:0";
+          "hyprctl dispatch 'hl.dsp.dpms({ action = \"enable\" })'; pidof hyprlock && sleep 0.1 && ydotool key 28:1 28:0";
         inhibit_sleep = 3;
       };
 
@@ -66,8 +62,7 @@ in
           timeout = 330;
           on-timeout = "hyprctl dispatch 'hl.dsp.dpms({ action = \"disable\" })'";
           on-resume =
-            "hyprctl dispatch 'hl.dsp.dpms({ action = \"enable\" })'"
-            + lib.optionalString isLaptop "; pidof hyprlock && sleep 0.1 && ydotool key 28:1 28:0";
+            "hyprctl dispatch 'hl.dsp.dpms({ action = \"enable\" })'; pidof hyprlock && sleep 0.1 && ydotool key 28:1 28:0";
         }
         {
           # Optional: suspend laptop after 15 minutes (900s) of inactivity
