@@ -4,6 +4,7 @@
 {
   inputs,
   pkgs,
+  config,
   ...
 }:
 {
@@ -13,7 +14,26 @@
     ../shared/configuration.nix
     ../shared/hyprland/default.nix
     inputs.xremap-flake.nixosModules.default
+    inputs.gaze.nixosModules.default
   ];
+
+  services.gaze = {
+    enable = true;
+    gui.enable = true;
+  };
+
+  services.power-profiles-daemon.enable = true;
+
+  security.pam.services.hyprlock.gaze.enable = true;
+  security.pam.services.hyprlock.gaze.order = config.security.pam.services.hyprlock.rules.auth.unix.order + 100;
+  security.pam.services.hyprlock.nodelay = true;
+  security.pam.services.hyprlock.gaze.simultaneous = true;
+
+  services.logind.settings.Login = {
+    HandleLidSwitch = "suspend";
+    HandleLidSwitchExternalPower = "suspend";
+  };
+  programs.ydotool.enable = true;
 
   services.xremap = {
     enable = true;
@@ -125,6 +145,7 @@
       "wheel"
       "audio"
       "docker"
+      "ydotool"
     ];
   };
 
@@ -149,7 +170,10 @@
 
   environment.systemPackages = with pkgs; [
     bluetui
+    upower
   ];
+
+  services.upower.enable = true;
   
   services.blueman.enable = true;
 
