@@ -46,6 +46,7 @@ in
   wayland.windowManager.hyprland = {
     enable = true;
     configType = "lua";
+    systemd.enable = false;
 
     settings = {
       # monitor = [{
@@ -200,6 +201,7 @@ in
         # App launchers
         (bind "SUPER + RETURN" (dsp.exec "alacritty"))
         (bind "SUPER + B" (dsp.exec "firefox"))
+        (bind "SUPER + M" (dsp.exec "spotify"))
         (bind "SUPER + SPACE" (dsp.exec "walker"))
         # (bind "SUPER + CTRL + V" (dsp.exec "walker -m clipboard"))
         # (bind "SUPER + M" (dsp.exec "kitty nvim ~/Cortex/00_NOTES/temp.md"))
@@ -216,11 +218,13 @@ in
         # Window management
         (bind "SUPER + Q" dsp.close)
         (bind "SUPER + SHIFT + Q" dsp.exit)
-        (bind "SUPER + CTRL + Q" (dsp.exec "hyprlock"))
         (bind "SUPER + T" dsp.float)
         (bind "SUPER + F" dsp.fullscreen)
         (bind "SUPER + P" dsp.pseudo)
         # (bind "SUPER + J" (dsp.layout "togglesplit"))
+
+        (bind "SUPER + ESCAPE" (dsp.exec "loginctl lock-session"))
+        (bind "SUPER + SHIFT + ESCAPE" (dsp.exec "systemctl suspend"))
 
         # Focus
         (bind "SUPER + h" (dsp.focus "left"))
