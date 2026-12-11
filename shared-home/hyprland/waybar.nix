@@ -168,8 +168,8 @@ in
           "mpv" = "🎵";
         };
         "status-icons" = {
-          "playing" = "";
-          "paused" = "";
+          "playing" = "";
+          "paused" = "";
           "stopped" = "";
         };
       };

@@ -4,6 +4,7 @@
 {
   inputs,
   pkgs,
+  config,
   ...
 }:
 {
@@ -13,7 +14,21 @@
     ../shared/configuration.nix
     ../shared/hyprland/default.nix
     ../shared/hyprland/davinci.nix
+    inputs.gaze.nixosModules.default
   ];
+
+  services.gaze = {
+    enable = true;
+    gui.enable = true;
+  };
+
+  services.power-profiles-daemon.enable = true;
+
+  security.pam.services.hyprlock.gaze.enable = true;
+  security.pam.services.hyprlock.gaze.order = config.security.pam.services.hyprlock.rules.auth.unix.order + 100;
+  security.pam.services.hyprlock.nodelay = true;
+  security.pam.services.hyprlock.gaze.simultaneous = true;
+  programs.ydotool.enable = true;
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
@@ -59,6 +74,7 @@
       "wheel"
       "audio"
       "docker"
+      "ydotool"
     ];
   };
 
