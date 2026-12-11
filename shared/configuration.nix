@@ -37,6 +37,7 @@
     gurobi
     popsicle
     nixfmt
+    ffmpeg
   ];
   # # fonts:
   # fonts.packages = with pkgs; [ nerd-fonts.hack nerd-fonts.lekton ];

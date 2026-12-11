@@ -18,6 +18,7 @@
 
   programs.bash.shellAliases = {
     nrs = "sudo nixos-rebuild switch --flake /home/jonas/jonas-nixos-config#g9-nixos";
+    fixir = "ffplay /dev/video2";
   };
 
   # wayland.windowManager.hyprland.settings.monitor = "eDP-1,1920x1080,auto,1.0";
