@@ -138,16 +138,16 @@
 
   nix.settings.trusted-users = [ "root" "jonas" ];
 
+  programs.steam.enable = true;
+
+  services.blueman.enable = true;
   hardware.bluetooth = {
     enable = true;
-    powerOnBoot = true;
+    powerOnBoot = false;
     settings = {
       General = {
-        Experimental = true;
-        FastConnectable = true;
-      };
-      Policy = {
-        AutoEnable = true;
+        Experimental = true; # Useful for battery percentage reporting
+        FastConnectable = true; # Faster connections, slightly higher idle power when active
       };
     };
   };
@@ -162,7 +162,6 @@
 
   services.upower.enable = true;
   
-  services.blueman.enable = true;
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
