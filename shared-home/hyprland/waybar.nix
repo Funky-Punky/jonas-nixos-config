@@ -42,12 +42,15 @@ in
         "tray"
       ]
       ++ lib.optionals isLaptop [
-        "idle_inhibitor"
         "power-profiles-daemon"
+      ]
+      ++ [
+        "idle_inhibitor"
+      ]
+      ++ lib.optionals isLaptop [
         "backlight"
       ]
       ++ [
-        "custom/hyprshot"
         "wireplumber"
         "memory"
         "cpu"
@@ -172,10 +175,6 @@ in
           "paused" = "";
           "stopped" = "";
         };
-      };
-      "custom/hyprshot" = {
-        "format" = "📸";
-        "on-click" = "hyprshot -m region -o ~/Screenshots";
       };
       "cava" = {
         "framerate" = 60;
