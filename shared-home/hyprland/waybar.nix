@@ -85,7 +85,7 @@ in
         "device" = "intel_backlight";
         "on-scroll-up" = "brightnessctl s 5%-";
         "on-scroll-down" = "brightnessctl s 5%+";
-        "format" = "{icon} {percent}%";
+        "format" = "{icon} {percent:>3}%";
         "format-icons" = [
           "󰃝"
           "󰃞"
@@ -95,7 +95,7 @@ in
       };
       "wireplumber" = {
         "scroll-step" = 5;
-        "format" = "{icon} {volume}%";
+        "format" = "{icon} {volume:>3}%";
         "format-muted" = "󰖁 Muted";
         "format-icons" = {
           "default" = [
@@ -113,7 +113,7 @@ in
           "warning" = 20;
           "critical" = 10;
         };
-        "format" = "{icon} {capacity}%";
+        "format" = "{icon} {capacity:>3}%";
         "format-icons" = [
           "󰁺"
           "󰁻"
@@ -128,7 +128,8 @@ in
         ];
         "format-full" = "{icon} {capacity}%";
         "format-charging" = "󰂄 {capacity}%";
-        "tooltip" = false;
+        "tooltip" = true;
+        "tooltip-format" = "{timeTo}";
       };
       "clock" = {
         "interval" = 1;
@@ -141,13 +142,15 @@ in
       "memory" = {
         "interval" = 1;
         "format" = " {percentage}%";
+        "on-click" = "alacritty -e htop";
         "states" = {
           "warning" = 85;
         };
       };
       "cpu" = {
         "interval" = 1;
-        "format" = " {usage}%";
+        "format" = " {usage:>2}%";
+        "on-click" = "alacritty -e htop";
       };
       "network" = {
         "format-disconnected" = "󰯡  Disconnected";
